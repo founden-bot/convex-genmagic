@@ -1,0 +1,41 @@
+{
+  "name": "@genmagic/convex",
+  "version": "0.1.0",
+  "description": "Finished narrated shorts and AI video clips as durable jobs in your Convex backend: live status, completion callbacks, price ceilings, no webhooks to set up.",
+  "license": "MIT",
+  "author": "GenMagic <hello@genmagic.co>",
+  "repository": "github:founden-bot/convex-genmagic",
+  "homepage": "https://github.com/founden-bot/convex-genmagic#readme",
+  "bugs": { "url": "https://github.com/founden-bot/convex-genmagic/issues" },
+  "keywords": ["convex", "component", "ai-video", "text-to-video", "image-to-video", "shorts", "video-generation", "genmagic"],
+  "type": "module",
+  "scripts": {
+    "build": "tsc --project ./tsconfig.build.json",
+    "codegen": "convex codegen --component-dir ./src/component && npm run build",
+    "typecheck": "tsc --noEmit && tsc -p example/convex",
+    "test": "vitest run",
+    "dev": "convex dev"
+  },
+  "files": ["dist", "src", "!src/**/*.test.ts"],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": { "types": "./dist/client/index.d.ts", "default": "./dist/client/index.js" },
+    "./test": "./src/test.ts",
+    "./_generated/component.js": { "types": "./dist/component/_generated/component.d.ts" },
+    "./_generated/component": { "types": "./dist/component/_generated/component.d.ts" },
+    "./convex.config.js": { "types": "./dist/component/convex.config.d.ts", "default": "./dist/component/convex.config.js" },
+    "./convex.config": { "types": "./dist/component/convex.config.d.ts", "default": "./dist/component/convex.config.js" }
+  },
+  "types": "./dist/client/index.d.ts",
+  "module": "./dist/client/index.js",
+  "peerDependencies": { "convex": "^1.52.0" },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^26.6.11",
+    "convex": "^1.52.0",
+    "convex-test": "0.0.76",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "8.4.0",
+    "vitest": "4.1.12"
+  }
+}
